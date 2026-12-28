@@ -1,15 +1,14 @@
 'use client';
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
-import { Play, Pause, Info, Clock3, Download, Monitor, SlidersHorizontal, Globe, ThumbsUp, Flag, Check, VolumeX, Volume2 } from 'lucide-react';
+import { Info, Clock3, Download, Monitor, SlidersHorizontal, Globe, ThumbsUp, Flag, Check } from 'lucide-react';
 import './reference-hero.css';
 import SocialLinks from '../layout/SocialLinks';
 import BrandStrip from './BrandStrip';
 import { BRAND } from '@/data/brand';
 import { reel } from '@/data/site';
-import { driveFrameUrl } from '@/data/drive';
+import DrivePlayer from '../DrivePlayer';
 
-const film = driveFrameUrl(reel.id, 3);
 const comments = [
   ['03:12', 'Love this transition!'],
   ['06:54', 'Can we punch up the subtitles here?'],
@@ -19,12 +18,8 @@ const comments = [
 
 export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(550);
-  const [useDrivePlayer, setUseDrivePlayer] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
   const reduced = useReducedMotion();
 
   // Pure scroll-driven animations
@@ -96,15 +91,6 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
   const exportRotateY = useTransform(cardScroll, [0, 0.65, 1], [-24, -18, -14]);
   const exportRotateZ = useTransform(cardScroll, [0, 0.65, 1], [6.5, 4, 2.5]);
 
-  function toggle() {
-    if (!video.current) return;
-    if (playing) {
-      video.current.pause();
-      setPlaying(false);
-    } else {
-      video.current.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    }
-  }
 
   return (
     <section
@@ -150,44 +136,7 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
           style={reduced ? {} : { y: stageY }}
         >
           <div className="reference-video">
-            {useDrivePlayer ? (
-              <iframe
-                title={reel.title}
-                src={`https://drive.google.com/file/d/${reel.id}/preview`}
-                allowFullScreen
-                style={{ width: "100%", height: "100%", border: 0 }}
-              />
-            ) : (
-              <>
-                <video
-                  onError={() => setUseDrivePlayer(true)}
-                  ref={video}
-                  src={film}
-                  onLoadedMetadata={() => {
-                    if (video.current) video.current.currentTime = Math.min(3, video.current.duration);
-                  }}
-                  preload="auto"
-                  muted={muted}
-                  loop
-                  playsInline
-                  aria-label="Showreel"
-                />
-                <button
-                  className="reference-play"
-                  onClick={toggle}
-                  aria-label={playing ? 'Pause showreel' : 'Play showreel'}
-                >
-                  {playing ? <Pause size={28} /> : <Play size={28} fill="currentColor" />}
-                </button>
-                <button
-                  className="reference-sound"
-                  onClick={() => setMuted(!muted)}
-                  aria-label={muted ? 'Unmute showreel' : 'Mute showreel'}
-                >
-                  {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-                </button>
-              </>
-            )}
+            <DrivePlayer id={reel.id} title={reel.title} />
           </div>
 
           <BrandStrip />

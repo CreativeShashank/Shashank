@@ -30,7 +30,6 @@
     display: flex; justify-content: center; margin-bottom: 16px;
   }
   .hero-pinned .social-chips a { min-height: 44px; font-size: 12px; }
-  .reference-stage .reference-sound { width: 44px; height: 44px; }
   .reference-stage .reference-creators { overflow-x: auto; mask-image: none; }
   .reference-creators .creator { flex: none; font-size: 12px; }
   .photos .photos-grid { transform: none !important; }

@@ -2,6 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { Play, X } from 'lucide-react';
+import DrivePlayer from '../DrivePlayer';
 import Image from 'next/image';
 import type { Film } from '@/data/site';
 
@@ -31,12 +32,7 @@ export default function VideoCard({ film }: { film: Film }) {
           <Dialog.Description className="wall-description">
             A piece from my portfolio — shot and edited by me.
           </Dialog.Description>
-          <iframe
-            src={`https://drive.google.com/file/d/${film.id}/preview`}
-            title={film.title}
-            allow="autoplay; fullscreen"
-            allowFullScreen
-          />
+          <DrivePlayer id={film.id} title={film.title} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -1,0 +1,18 @@
+.drive-player { width: 100%; position: relative; background: #000; }
+.drive-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+.drive-player > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #eee;
+  background: #131313;
+  border-radius: 16px;
+}
+.drive-player > a:hover, .drive-player > a:focus-visible { text-decoration: underline; }
+.reference-video .drive-player > a, .j-mock .drive-player > a {
+  position: absolute; left: 10px; top: 10px; background: #111c;
+}
+.wall-dialog .drive-player > a { margin-top: 8px; }
+.j-mock .j-arrow, .j-mock .j-time, .j-mock .j-yt-progress { display: none; }
