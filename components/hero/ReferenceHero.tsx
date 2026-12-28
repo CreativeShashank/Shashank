@@ -1,28 +1,13 @@
 'use client';
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
-import { Play, Pause, Info, Clock3, Download, Monitor, SlidersHorizontal, Globe, ThumbsUp, Flag, Check, Linkedin, Instagram, Facebook, VolumeX, Volume2 } from 'lucide-react';
+import { Play, Pause, Info, Clock3, Download, Monitor, SlidersHorizontal, Globe, ThumbsUp, Flag, Check, VolumeX, Volume2 } from 'lucide-react';
 import './reference-hero.css';
+import SocialLinks from '../layout/SocialLinks';
 import BrandStrip from './BrandStrip';
 import { BRAND } from '@/data/brand';
 import { reel } from '@/data/site';
 import { driveFrameUrl } from '@/data/drive';
-
-function SocialLinks() {
-  return (
-    <nav className="social-chips" aria-label="Social profiles">
-      <a href="https://www.linkedin.com/in/shashank-kesharwani-2603b4175/" target="_blank" rel="noopener noreferrer">
-        <Linkedin size={12} />LinkedIn
-      </a>
-      <a href="https://www.instagram.com/shanky_create?utm_source=qr&gwpx=MThhZmN6N2YxeDZsdg==" target="_blank" rel="noopener noreferrer">
-        <Instagram size={12} />Instagram
-      </a>
-      <a href="https://www.facebook.com/share/1Fj816pQmp/" target="_blank" rel="noopener noreferrer">
-        <Facebook size={12} />Facebook
-      </a>
-    </nav>
-  );
-}
 
 const film = driveFrameUrl(reel.id, 3);
 const comments = [

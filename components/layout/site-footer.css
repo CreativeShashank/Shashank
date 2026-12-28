@@ -1,0 +1,57 @@
+.site-footer {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.site-footer .social-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.site-footer .social-chips a {
+  min-height: 44px;
+  padding: 0 13px;
+  gap: 6px;
+  font-size: 13px;
+  border-radius: 24px;
+  color: #eee;
+}
+
+.site-footer .social-chips svg {
+  width: 17px;
+  height: 17px;
+}
+
+.site-footer .social-chips a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1120px) {
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+  .site-footer > div {
+    margin: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .site-footer > div > span { margin: 0; }
+}
+
+@media (max-width: 440px) {
+  .site-footer .social-chips a {
+    flex-direction: column;
+    justify-content: center;
+    width: 74px;
+    min-height: 64px;
+    padding: 4px;
+    font-size: 11px;
+    border-radius: 14px;
+  }
+  .site-footer > div > span { width: 100%; }
+}

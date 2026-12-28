@@ -1,14 +1,17 @@
+import SocialLinks from './SocialLinks';
+import './site-footer.css';
 import Image from 'next/image';
 import logo from './shashank.png';
 import { BRAND } from '@/data/brand';
 
 export default function SiteFooter() {
   return (
-    <footer>
+    <footer className="site-footer">
       <a className="wordmark" href="#">
         <Image src={logo} alt={BRAND.name} sizes="256px" style={{ width: "min(256px, 80vw)", height: "auto" }} />
       </a>
       <span>Freelance video editor &amp; videographer.</span>
+      <SocialLinks />
       <div>
         <a href="#work">Work</a>
         <a href="#process">Process</a>
