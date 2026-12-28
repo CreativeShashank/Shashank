@@ -32,7 +32,7 @@ export default function VideoCard({ film }: { film: Film }) {
           <Dialog.Description className="wall-description">
             A piece from my portfolio — shot and edited by me.
           </Dialog.Description>
-          <DrivePlayer id={film.id} title={film.title} />
+          <DrivePlayer id={film.id} title={film.title} startOnOpen />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -1,5 +1,5 @@
 .drive-player { width: 100%; position: relative; background: #000; }
-.drive-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+.drive-player :is(iframe, video) { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
 .drive-player > a {
   display: inline-flex;
   align-items: center;
@@ -16,3 +16,23 @@
 }
 .wall-dialog .drive-player > a { margin-top: 8px; }
 .j-mock .j-arrow, .j-mock .j-time, .j-mock .j-yt-progress { display: none; }
+.drive-start {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.drive-start svg {
+  box-sizing: content-box;
+  padding: 16px;
+  border-radius: 50%;
+  background: #000a;
+}
+.drive-start:is(:hover, :focus-visible) svg { background: #000d; }
+.drive-player video { object-fit: contain; }

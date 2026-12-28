@@ -136,7 +136,7 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
           style={reduced ? {} : { y: stageY }}
         >
           <div className="reference-video">
-            <DrivePlayer id={reel.id} title={reel.title} />
+            <DrivePlayer id={reel.id} title={reel.title} preload="metadata" />
           </div>
 
           <BrandStrip />

@@ -69,7 +69,7 @@ body .dialog-content.wall-dialog { z-index: 301; max-height: 92dvh; }
   body .dialog-content.wall-dialog { padding: 16px; }
   .dialog-content.wall-dialog h2 { font-size: 19px; margin: 4px 40px 12px 0; }
   .wall-dialog .icon-button.close { width: 40px; height: 40px; top: 8px; right: 8px; }
-  .wall-dialog iframe { max-height: 60dvh; }
+  .wall-dialog :is(iframe, video) { max-height: 60dvh; }
 }
 @media (hover: none) {
   .wall-card .wall-card-hover { opacity: 1; background: transparent; }

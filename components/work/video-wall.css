@@ -175,7 +175,7 @@
   margin-bottom: 18px;
 }
 
-.wall-dialog iframe {
+.wall-dialog :is(iframe, video) {
   border: 0;
   width: 100%;
   aspect-ratio: 16/9;
@@ -188,7 +188,7 @@
   width: min(420px, calc(100% - 32px));
 }
 
-.portrait-dialog iframe {
+.wall-dialog.portrait-dialog :is(iframe, video) {
   border: 0;
   width: auto;
   height: min(65dvh, 640px);
