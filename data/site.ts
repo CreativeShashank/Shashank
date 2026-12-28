@@ -5,8 +5,8 @@ export type Film = {
 };
 
 export const reel = {
-  id: '1nreeKRxVCUzmfETEkNgKype4m9p-MVy0',
-  title: 'Kirti — wedding highlight',
+  id: '1LBPCgNbL89n0SzYvC2wkY1EbKDoLgxv5',
+  title: '2025 — year in review',
 };
 
 export const topRowFilms: Film[] = [

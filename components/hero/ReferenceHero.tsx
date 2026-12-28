@@ -20,6 +20,7 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(550);
+  const [useDrivePlayer, setUseDrivePlayer] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const reduced = useReducedMotion();
@@ -147,32 +148,44 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
           style={reduced ? {} : { y: stageY }}
         >
           <div className="reference-video">
-            <video
-              ref={video}
-              src={film}
-              onLoadedMetadata={() => {
-                if (video.current) video.current.currentTime = Math.min(3, video.current.duration);
-              }}
-              preload="auto"
-              muted={muted}
-              loop
-              playsInline
-              aria-label="Showreel"
-            />
-            <button
-              className="reference-play"
-              onClick={toggle}
-              aria-label={playing ? 'Pause showreel' : 'Play showreel'}
-            >
-              {playing ? <Pause size={28} /> : <Play size={28} fill="currentColor" />}
-            </button>
-            <button
-              className="reference-sound"
-              onClick={() => setMuted(!muted)}
-              aria-label={muted ? 'Unmute showreel' : 'Mute showreel'}
-            >
-              {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-            </button>
+            {useDrivePlayer ? (
+              <iframe
+                title={reel.title}
+                src={`https://drive.google.com/file/d/${reel.id}/preview`}
+                allowFullScreen
+                style={{ width: "100%", height: "100%", border: 0 }}
+              />
+            ) : (
+              <>
+                <video
+                  onError={() => setUseDrivePlayer(true)}
+                  ref={video}
+                  src={film}
+                  onLoadedMetadata={() => {
+                    if (video.current) video.current.currentTime = Math.min(3, video.current.duration);
+                  }}
+                  preload="auto"
+                  muted={muted}
+                  loop
+                  playsInline
+                  aria-label="Showreel"
+                />
+                <button
+                  className="reference-play"
+                  onClick={toggle}
+                  aria-label={playing ? 'Pause showreel' : 'Play showreel'}
+                >
+                  {playing ? <Pause size={28} /> : <Play size={28} fill="currentColor" />}
+                </button>
+                <button
+                  className="reference-sound"
+                  onClick={() => setMuted(!muted)}
+                  aria-label={muted ? 'Unmute showreel' : 'Mute showreel'}
+                >
+                  {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+                </button>
+              </>
+            )}
           </div>
 
           {/* Client Brands Row */}
@@ -256,8 +269,8 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
           >
             <h3><Info size={15} fill="currentColor" /> Details</h3>
             <div>
-              <span><Clock3 size={13} />1:10</span>
-              <span><Download size={13} />9MB</span>
+              <span><Clock3 size={13} />2:38</span>
+              <span><Download size={13} />149MB</span>
               <span><Monitor size={13} />1920×1080</span>
               <span><SlidersHorizontal size={13} />MPEG4, H.264</span>
             </div>
@@ -280,8 +293,8 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
                   }
             }
           >
-            <h3>Kirti_Wedding_Highlight.mp4</h3>
-            <p>{BRAND.name} · Oct 2026</p>
+            <h3>New_Year_Wrapup_2025.mp4</h3>
+            <p>{BRAND.name} · 2025</p>
             <div className="export-block">
               <label><Flag size={15} /> Video status</label>
               <span className="ready-badge">Ready to publish</span>
