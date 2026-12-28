@@ -192,6 +192,18 @@ export default function JourneySection() {
 
   return (
     <section className="journey" id="process" aria-label="How it works">
+      <div className="journey-summary">
+        <h2>How it works</h2>
+        <ol>
+          {steps.map(item => (
+            <li key={item.day}>
+              <span>Day {item.day}</span>
+              <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            </li>
+          ))}
+        </ol>
+        <a href="#booking" className="button light journey-cta">Book a call<span className="button-dot" /></a>
+      </div>
       <div ref={trackRef} className="journey-track" style={{ height: reduced ? 'auto' : '480vh' }}>
         <div className="journey-pin">
           <div className="journey-rail" aria-hidden="true">

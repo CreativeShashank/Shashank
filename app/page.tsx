@@ -1,5 +1,6 @@
 'use client';
 
+import './responsive.css';
 import { MotionConfig } from 'framer-motion';
 import { ReferenceHero } from '@/components';
 import { VideoWall } from '@/components';
