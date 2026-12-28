@@ -50,6 +50,7 @@
   grid-template-columns: repeat(12, 1fr);
   gap: 18px;
   align-items: start;
+  perspective: 1200px;
 }
 
 .photos-cell {
@@ -74,9 +75,23 @@
   margin: 0;
   border-radius: 14px;
   overflow: hidden;
+  transform: translateZ(0);
   border: 1px solid #ffffff16;
   background: #101010;
   aspect-ratio: 4 / 5;
+}
+
+.photos-cell figure::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 8px;
+  opacity: 0;
+  transform: scale(.96);
+  pointer-events: none;
+  transition: opacity 1.2s ease, transform 1.6s cubic-bezier(.22, 1, .36, 1);
 }
 
 .photos-cell:nth-child(3n + 1) figure {
@@ -113,6 +128,12 @@
 .photos-cell figure:focus-within img {
   filter: brightness(1) saturate(1);
   transform: scale(1.07);
+}
+
+.photos-cell:hover figure::before,
+.photos-cell:focus-within figure::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .photos-cell figcaption {

@@ -40,7 +40,7 @@ export default function PhotoShotsSection() {
 
       <motion.div className="photos-grid" style={reduced ? {} : { y: gridY }}>
         {visibleShots.map((shot, i) => (
-          <Reveal key={shot.id} className="photos-cell" delay={(i % 3) * 0.08}>
+          <Reveal key={shot.id} className="photos-cell" delay={(i % 3) * 0.14} duration={1.25}>
             <figure>
               <img
                 src={driveImageUrl(shot.id)}
