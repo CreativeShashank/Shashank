@@ -28,9 +28,10 @@ export const films: Film[] = [
   { id: '1mJ6dZyxdUCfpvNQ2922ifk9TEvncTph6', title: 'Tum — music reel', portrait: true },
   { id: '1Rz7xQs--SGcGh8dwsbLsjOyeolKPGgtn', title: 'Renu & Sandeep — 25 years' },
   { id: '1S8qZvpklGMRJGy-jK_3wbain8qxGfUa8', title: 'Riteish × Mastercard', portrait: true },
-  { id: '1LBPCgNbL89n0SzYvC2wkY1EbKDoLgxv5', title: '2025 — year in review' },
+  { id: '1eUZSQDd99yv7Dirh9baPTu-LDL_fALKs', title: 'Mia and Magic Painting — Bhoopi' },
   { id: '1nW7VZ6i1HKLGRqq1K7hTJyBrn8We9Zy1', title: 'Ajay Devgn × Summercool', portrait: true },
   { id: '1YjC8ftMJ1-IIiFtERand-Imr4KM9DJff', title: 'Harsh Poriwal — podcast', portrait: true },
+  { id: '1LBPCgNbL89n0SzYvC2wkY1EbKDoLgxv5', title: '2025 — year in review' },
 ];
 
 export type ProcessStep = {
