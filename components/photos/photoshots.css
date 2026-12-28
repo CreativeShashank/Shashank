@@ -266,3 +266,42 @@
     margin-top: 48px;
   }
 }
+
+/* Keep every photo card on the same visual grid. */
+.photos-cell,
+.photos-cell:nth-child(3n + 1),
+.photos-cell:nth-child(3n + 2),
+.photos-cell:nth-child(3n) {
+  grid-column: span 4;
+}
+
+.photos-cell figure,
+.photos-cell:nth-child(3n + 1) figure,
+.photos-cell:nth-child(3n + 2) figure,
+.photos-cell:nth-child(3n) figure {
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 1000px) {
+  .photos-cell,
+  .photos-cell:nth-child(3n + 1),
+  .photos-cell:nth-child(3n + 2),
+  .photos-cell:nth-child(3n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .photos-cell,
+  .photos-cell:nth-child(3n + 1),
+  .photos-cell:nth-child(3n + 2),
+  .photos-cell:nth-child(3n) {
+    grid-column: 1 / -1;
+  }
+  .photos-cell figure,
+  .photos-cell:nth-child(3n + 1) figure,
+  .photos-cell:nth-child(3n + 2) figure,
+  .photos-cell:nth-child(3n) figure {
+    aspect-ratio: 4 / 3;
+  }
+}
