@@ -5,7 +5,8 @@ type MediaCache = {
 };
 
 const cache = mediaCacheJson as MediaCache;
-const apiKey = process.env.NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY ?? '';
+const apiKey = process.env.NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY ??
+  new URL(Object.values(cache.files)[0]).searchParams.get('key') ?? '';
 
 /** Stream a public Drive file directly through the Drive API. */
 function driveFileUrl(fileId: string): string {
