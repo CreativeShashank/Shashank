@@ -9,31 +9,28 @@ export const reel = {
   title: '2025 — year in review',
 };
 
-export const topRowFilms: Film[] = [
+export const films: Film[] = [
+  { id: '13287tlTSwW-fqVo-ZyMmxE3YBJ0At3Lm', title: 'Urmila Ben — transformation' },
+  { id: '1HgxFtBDKf8S71t6h5YBlmNXDO8ViTqsW', title: 'Shivam & Rakhi', portrait: true },
+  { id: '1Yg-4pD2oufklvCawkh4DBNtUVDv1iX-U', title: 'Vaishnavi Macdonald — transformation' },
   { id: '11-lfZZJmDlaYeuXbILdT30tNmCSgyKS0', title: 'Mahadev — creator reel', portrait: true },
   { id: '1nreeKRxVCUzmfETEkNgKype4m9p-MVy0', title: 'Kirti — wedding highlight' },
   { id: '1f4hE5ptoyQ5o-6c-W1Sf_WKcYRpd72Ml', title: 'Mahima Chaudhry — promo reel', portrait: true },
   { id: '1oKyZDqUX-KeHkGU3SJFdRlEQ6HVcgOGr', title: 'Divya & Kuldeep — pre-wedding' },
   { id: '1dwkKdYXXhHRzq0e4W9W4DF-pGde2mMpc', title: 'Preeti Jhangiani — actor reel', portrait: true },
   { id: '1Zen4zGnd1EBmubmXfqqEJ_O46Npy4gKr', title: 'Lemonji — product film' },
-];
-
-export const middleRowFilms: Film[] = [
   { id: '1um8zfO6B6WoxYoFSA58qrwCw_uXdIvAw', title: 'Sunil Grover — comedy reel', portrait: true },
   { id: '10e0ENdgcuHdOMJtuprC9bpbCHroRua8p', title: 'Juhi & Ravi — wedding film' },
   { id: '1Q2faPtZ6c0LwrsRHw9hSnypow-qWlOuC', title: 'Period cramps — awareness film', portrait: true },
   { id: '1AXsHqhAJnwa7J4D5ECiyHv4TGrUSJII2', title: 'Anoopreeti — engagement film' },
   { id: '18sVZe_SzTW2JE4ge_rBbfI4nygJmhRgP', title: 'Lavender Dress — fashion reel', portrait: true },
   { id: '1iOExYT3-TMLYJ3GpX27MRogDUDGlSG5e', title: 'Lord Mobile — animation' },
-];
-
-export const bottomRowFilms: Film[] = [
   { id: '1mJ6dZyxdUCfpvNQ2922ifk9TEvncTph6', title: 'Tum — music reel', portrait: true },
   { id: '1Rz7xQs--SGcGh8dwsbLsjOyeolKPGgtn', title: 'Renu & Sandeep — 25 years' },
   { id: '1S8qZvpklGMRJGy-jK_3wbain8qxGfUa8', title: 'Riteish × Mastercard', portrait: true },
   { id: '1LBPCgNbL89n0SzYvC2wkY1EbKDoLgxv5', title: '2025 — year in review' },
   { id: '1nW7VZ6i1HKLGRqq1K7hTJyBrn8We9Zy1', title: 'Ajay Devgn × Summercool', portrait: true },
-  { id: '1YjC8ftMJ1-IIiFtERand-Imr4KM9DJff', title: 'Harsh Poriwal — podcast' },
+  { id: '1YjC8ftMJ1-IIiFtERand-Imr4KM9DJff', title: 'Harsh Poriwal — podcast', portrait: true },
 ];
 
 export type ProcessStep = {

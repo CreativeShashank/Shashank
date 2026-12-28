@@ -2,7 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { Play, X } from 'lucide-react';
-import { driveFrameUrl, driveVideoUrl } from '@/data/drive';
+import Image from 'next/image';
 import type { Film } from '@/data/site';
 
 export default function VideoCard({ film }: { film: Film }) {
@@ -13,14 +13,7 @@ export default function VideoCard({ film }: { film: Film }) {
         className={'wall-card ' + (film.portrait ? 'portrait' : 'landscape')}
         aria-label={'Watch: ' + film.title}
       >
-        <video
-          className="wall-thumb"
-          src={driveFrameUrl(film.id, 6)}
-          preload="metadata"
-          muted
-          playsInline
-          aria-label={film.title}
-        />
+        <Image src={`/work/${film.id}.jpg`} alt="" fill unoptimized />
         <span className="wall-card-hover">
           <span>
             <Play size={24} fill="currentColor" />
@@ -38,12 +31,11 @@ export default function VideoCard({ film }: { film: Film }) {
           <Dialog.Description className="wall-description">
             A piece from my portfolio — shot and edited by me.
           </Dialog.Description>
-          <video
-            src={driveVideoUrl(film.id)}
+          <iframe
+            src={`https://drive.google.com/file/d/${film.id}/preview`}
             title={film.title}
-            controls
-            autoPlay
-            playsInline
+            allow="autoplay; fullscreen"
+            allowFullScreen
           />
         </Dialog.Content>
       </Dialog.Portal>
