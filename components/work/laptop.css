@@ -5,7 +5,7 @@
   perspective-origin: center bottom;
   --rim: clamp(7px, 1vw, 13px);
   --radius: clamp(14px, 2vw, 27px);
-  --reveal: 1.95s;
+  --reveal: 2.15s;
 }
 .laptop-body, .laptop-lid {
   position: relative;
@@ -105,23 +105,22 @@
 @keyframes laptop-slide {
   0% { transform: translate3d(-125%,-50%,0) scale(.64) rotateX(-23deg); }
 
-  34% { transform: translate3d(0,-50%,0) scale(.64) rotateX(-23deg); }
-  55% { transform: translate3d(0,-21%,0) scale(.74) rotateX(-10deg); }
-  84%,100% { transform: none; }
+  40% { transform: translate3d(0,-45%,0) scale(.67) rotateX(-21deg); }
+  96%,100% { transform: translate3d(0,0,0) scale(1) rotateX(0); }
 }
 @keyframes laptop-open {
-  0%,32% { transform: rotateX(-90deg); }
-  78% { transform: rotateX(3deg); }
-  88%,100% { transform: rotateX(0); }
+  0%,28% { transform: rotateX(-90deg); }
+
+  90%,100% { transform: rotateX(0); }
 }
 @keyframes laptop-base {
   0%,32% { transform: scaleX(.88); opacity: 0; }
-  69% { opacity: 0; }
-  85%,100% { transform: none; opacity: 1; }
+  74% { opacity: 0; }
+  94%,100% { transform: none; opacity: 1; }
 }
-@keyframes keyboard-away { 0%,74% { opacity: 1; } 84%,100% { opacity: 0; } }
+@keyframes keyboard-away { 0%,74% { opacity: 1; } 94%,100% { opacity: 0; } }
 @keyframes screen-wake { 0%,58% { opacity: 0; } 100% { opacity: 1; } }
 @media (max-width: 960px) {
-  .laptop-scene { width: 94%; --reveal: 1.55s; }
+  .laptop-scene { width: 94%; --reveal: 1.85s; }
   .laptop-edge { width: 106%; left: -3%; }
 }
