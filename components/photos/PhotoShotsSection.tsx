@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { driveImageUrl } from '@/data/drive';
 import { photoShots } from '@/data/photos';
 import Reveal from '../ui/Reveal';
 import './photoshots.css';
@@ -43,7 +42,7 @@ export default function PhotoShotsSection() {
           <Reveal key={shot.id} className="photos-cell" delay={(i % 3) * 0.14} duration={1.25}>
             <figure>
               <img
-                src={driveImageUrl(shot.id)}
+                src={`/photos/${shot.id}.jpg`}
                 alt={shot.title}
                 loading="lazy"
                 decoding="async"
