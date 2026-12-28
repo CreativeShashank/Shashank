@@ -3,6 +3,7 @@ import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { Play, Pause, Info, Clock3, Download, Monitor, SlidersHorizontal, Globe, ThumbsUp, Flag, Check, Linkedin, Youtube, Instagram, Facebook, VolumeX, Volume2 } from 'lucide-react';
 import './reference-hero.css';
+import BrandStrip from './BrandStrip';
 import { BRAND } from '@/data/brand';
 import { reel } from '@/data/site';
 import { driveFrameUrl } from '@/data/drive';
@@ -188,14 +189,7 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
             )}
           </div>
 
-          {/* Client Brands Row */}
-          <div className="reference-brands" aria-label="Selected reference brands">
-            <span className="bloom">Blooming<br /><b>YOU</b></span>
-            <span className="papisy">Papisy.</span>
-            <span className="chamber">♧<small>Chamber of Notaries<br />showreel client</small></span>
-            <span className="stello">✦ STELLO</span>
-            <span className="querimont">▥ Querimont</span>
-          </div>
+          <BrandStrip />
 
           {/* Creator Avatars */}
           <div className="reference-creators">

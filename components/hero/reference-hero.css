@@ -271,69 +271,6 @@
 }
 
 /* Client Brands & Creators underneath video frame */
-.reference-brands {
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 20px;
-  color: #8c8c8c;
-  opacity: 0.7;
-  overflow: hidden;
-  padding: 0 16px;
-  margin-top: 6px;
-  mask-image: linear-gradient(90deg, #000 85%, transparent);
-}
-
-.reference-brands > span {
-  white-space: nowrap;
-}
-
-.bloom {
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  line-height: 0.75;
-  font-size: clamp(15px, 1.4vw, 24px);
-  text-align: center;
-}
-
-.bloom b {
-  font-family: 'DM Sans', sans-serif;
-  font-style: normal;
-  font-size: 0.9em;
-  letter-spacing: 3px;
-}
-
-.papisy {
-  font-weight: 900;
-  font-size: clamp(15px, 1.3vw, 24px);
-  letter-spacing: -1px;
-}
-
-.chamber {
-  font-size: 22px;
-  text-align: center;
-  line-height: 0.8;
-}
-
-.chamber small {
-  font-size: 6px;
-  display: block;
-  line-height: 1.15;
-  margin-top: 4px;
-}
-
-.stello {
-  font-size: clamp(15px, 1.3vw, 22px);
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.querimont {
-  font-family: Georgia, serif;
-  font-size: 16px;
-}
-
 .reference-creators {
   display: flex;
   justify-content: space-between;
