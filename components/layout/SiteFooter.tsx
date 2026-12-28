@@ -1,11 +1,12 @@
+import Image from 'next/image';
+import logo from './shashank.png';
 import { BRAND } from '@/data/brand';
 
 export default function SiteFooter() {
   return (
     <footer>
       <a className="wordmark" href="#">
-        {BRAND.name.toLowerCase().split(' ')[0]}
-        <span>{BRAND.name.toLowerCase().split(' ').slice(1).join(' ') || 'portfolio'}</span>
+        <Image src={logo} alt={BRAND.name} sizes="256px" style={{ width: "min(256px, 80vw)", height: "auto" }} />
       </a>
       <span>Freelance video editor &amp; videographer.</span>
       <div>

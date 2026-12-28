@@ -5,8 +5,14 @@
 .site-nav-side.left{gap:20px;font-size:13px;font-weight:450;color:#a0a0a0}
 .site-nav-side.left a:hover{color:#fff}
 .site-nav-side.right{flex-shrink:0}
-.site-nav-logo{font-family:'Instrument Serif',Georgia,serif;font-size:24px;letter-spacing:-.5px;color:#f0f0f0;padding:0 8px;white-space:nowrap;flex-shrink:0}
+.site-nav-logo{display:block;flex-shrink:0}
+.site-nav-logo img{display:block;width:154px;height:auto}
 .site-nav-cta{background:#272727;color:#f0f0f0;font-size:13px;font-weight:500;padding:10px 18px;min-height:38px;display:inline-flex;align-items:center;border-radius:9999px;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
 .site-nav-cta:hover{background:#333}
-@media(max-width:640px){.site-nav-side.left{gap:14px}}
+@media(max-width:560px){
+  .site-nav-pill{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:5px 12px 10px;border-radius:24px}
+  .site-nav-logo img{width:min(40vw,144px)}
+  .site-nav-side.left{grid-row:2;grid-column:1/-1;justify-content:space-around}
+  .site-nav-cta{padding:8px 12px}
+}
 @media(prefers-reduced-motion:reduce){.site-nav{transition:none}}

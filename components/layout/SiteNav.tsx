@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import logo from './shashank.png';
 import { BRAND } from '@/data/brand';
 import './site-nav.css';
 
@@ -42,7 +44,7 @@ export default function SiteNav() {
         </nav>
 
         <a href="#" className="site-nav-logo">
-          {BRAND.name}
+          <Image src={logo} alt={BRAND.name} sizes="154px" loading="eager" />
         </a>
 
         <div className="site-nav-side right">
