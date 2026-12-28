@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Clapperboard, ExternalLink, Folder, Images, Layers, Play } from 'lucide-react';
 import DrivePlayer from '../DrivePlayer';
+import Laptop from './Laptop';
 import BenefitsOverlay from './BenefitsOverlay';
 import { films } from '@/data/site';
 import catalogue from '@/data/portfolio.json';
@@ -43,62 +44,64 @@ export default function VideoWall() {
 
   return (
     <section id="work" className="video-wall" aria-label="Video portfolio">
-      <div className="edit-suite">
-        <header className="edit-bar">
-          <span aria-hidden="true" className="edit-lights"><i /><i /><i /></span>
-          <h2><Clapperboard size={17} /> Shashank’s editing room</h2>
-          <span>{library.length} videos</span>
-        </header>
-        <div className="edit-desk">
-          <nav className="edit-library" aria-label="Portfolio categories">
-            {order.map(n => {
-              const name = categories[n] || 'All videos';
-              if (n === 3 || n === 6) return (
-                <a key={n} href={n === 3 ? '#photos' : 'https://drive.google.com/drive/folders/1GR3nuC2lQBfYMq2G4alG8RVxLniCf5PE'}
-                  target={n === 6 ? '_blank' : undefined} rel="noopener noreferrer">
-                  {n === 3 ? <Images /> : <Layers />}{name}{n === 6 && <ExternalLink />}
-                </a>
-              );
-              return (
-                <button key={n} aria-pressed={category === n} onClick={() => choose(n)}>
-                  {n === -1 ? <Clapperboard /> : <Folder />}{name}
-                  <small>{n === -1 ? library.length : library.filter(f => f.category === n).length}</small>
-                </button>
-              );
-            })}
-          </nav>
-          <div className="edit-monitor">
-            <div className="edit-caption" aria-live="polite">
-              <span>{current.brand || categories[current.category]}</span>
-              <strong>{current.title}</strong>
+      <Laptop>
+        <div className="edit-suite">
+          <header className="edit-bar">
+            <span aria-hidden="true" className="edit-lights"><i /><i /><i /></span>
+            <h2><Clapperboard size={17} /> Shashank’s editing room</h2>
+            <span>{library.length} videos</span>
+          </header>
+          <div className="edit-desk">
+            <nav className="edit-library" aria-label="Portfolio categories">
+              {order.map(n => {
+                const name = categories[n] || 'All videos';
+                if (n === 3 || n === 6) return (
+                  <a key={n} href={n === 3 ? '#photos' : 'https://drive.google.com/drive/folders/1GR3nuC2lQBfYMq2G4alG8RVxLniCf5PE'}
+                    target={n === 6 ? '_blank' : undefined} rel="noopener noreferrer">
+                    {n === 3 ? <Images /> : <Layers />}{name}{n === 6 && <ExternalLink />}
+                  </a>
+                );
+                return (
+                  <button key={n} aria-pressed={category === n} onClick={() => choose(n)}>
+                    {n === -1 ? <Clapperboard /> : <Folder />}{name}
+                    <small>{n === -1 ? library.length : library.filter(f => f.category === n).length}</small>
+                  </button>
+                );
+              })}
+            </nav>
+            <div className="edit-monitor">
+              <div className="edit-caption" aria-live="polite">
+                <span>{current.brand || categories[current.category]}</span>
+                <strong>{current.title}</strong>
+              </div>
+              <DrivePlayer key={current.id + revision} id={current.id} title={current.title} startOnOpen={!!selected} />
             </div>
-            <DrivePlayer key={current.id + revision} id={current.id} title={current.title} startOnOpen={!!selected} />
+          </div>
+          <div className="edit-tools">
+            <strong>{categories[category] || 'All videos'}</strong>
+            {category === 2 && (
+              <select aria-label="Filter by brand" value={brand} onChange={e => choose(2, e.target.value)}>
+                <option value="">All brands</option>
+                {brands.map(b => <option key={b}>{b}</option>)}
+              </select>
+            )}
+            <small>{clips.findIndex(f => f.id === current.id) + 1} / {clips.length}</small>
+            <button onClick={() => move(-1)} aria-label="Previous clips"><ChevronLeft /></button>
+            <button onClick={() => move(1)} aria-label="Next clips"><ChevronRight /></button>
+          </div>
+          <div className="edit-strip" ref={strip}>
+            {clips.map(f => (
+              <button key={f.id} aria-label={'Play ' + f.title} aria-pressed={current.id === f.id}
+                title={f.title} onClick={() => { setSelected(f.id); setRevision(r => r + 1); }}>
+                <Image unoptimized width={160} height={90} src={`/work/${f.id}.jpg`} alt="" />
+                <Play size={16} fill="white" />
+                <time>{duration(f.seconds)}</time>
+                <span>{f.title}</span>
+              </button>
+            ))}
           </div>
         </div>
-        <div className="edit-tools">
-          <strong>{categories[category] || 'All videos'}</strong>
-          {category === 2 && (
-            <select aria-label="Filter by brand" value={brand} onChange={e => choose(2, e.target.value)}>
-              <option value="">All brands</option>
-              {brands.map(b => <option key={b}>{b}</option>)}
-            </select>
-          )}
-          <small>{clips.findIndex(f => f.id === current.id) + 1} / {clips.length}</small>
-          <button onClick={() => move(-1)} aria-label="Previous clips"><ChevronLeft /></button>
-          <button onClick={() => move(1)} aria-label="Next clips"><ChevronRight /></button>
-        </div>
-        <div className="edit-strip" ref={strip}>
-          {clips.map(f => (
-            <button key={f.id} aria-label={'Play ' + f.title} aria-pressed={current.id === f.id}
-              title={f.title} onClick={() => { setSelected(f.id); setRevision(r => r + 1); }}>
-              <Image unoptimized width={160} height={90} src={`/work/${f.id}.jpg`} alt="" />
-              <Play size={16} fill="white" />
-              <time>{duration(f.seconds)}</time>
-              <span>{f.title}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+      </Laptop>
       <BenefitsOverlay />
     </section>
   );

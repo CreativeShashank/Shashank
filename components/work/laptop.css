@@ -1,0 +1,127 @@
+.laptop-scene {
+  width: min(86%, 1116px);
+  margin: 0 auto clamp(56px, 7vw, 100px);
+  perspective: 2400px;
+  perspective-origin: center bottom;
+  --rim: clamp(7px, 1vw, 13px);
+  --radius: clamp(14px, 2vw, 27px);
+  --reveal: 1.95s;
+}
+.laptop-body, .laptop-lid {
+  position: relative;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+}
+.laptop-display, .laptop-back {
+  border-radius: var(--radius) var(--radius) 5px 5px;
+  backface-visibility: hidden;
+}
+.laptop-display {
+  position: relative;
+  padding: calc(var(--rim) + 5px) var(--rim) calc(var(--rim) + 6px);
+  background: #080809;
+  box-shadow: inset 0 0 0 1px #ddd, inset 0 0 0 3px #58585b, 0 0 70px #878cb317;
+}
+.laptop-camera {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11%;
+  height: var(--rim);
+  background: #080809;
+  border-radius: 0 0 7px 7px;
+}
+.laptop-camera::after {
+  content: '';
+  position: absolute;
+  top: 22%;
+  left: 48%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(#434d6e, #0f111b 60%, #424249);
+}
+.laptop-display .edit-suite {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-radius: calc(var(--radius) - var(--rim)) calc(var(--radius) - var(--rim)) 2px 2px;
+  box-shadow: none;
+}
+.laptop-edge {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: -7%;
+  width: 114%;
+  height: clamp(12px, 1.8vw, 24px);
+  border-radius: 3px 3px 2% 2% / 2px 2px 85% 85%;
+  background: linear-gradient(90deg,#555 0%,#eee 1%,#86878a 3%,#bebec1 8%,#dedee0 49%,#a0a0a2 91%,#858589 97%,#eee 99%,#666);
+  box-shadow: inset 0 -5px 5px #0007, 0 10px 22px #000b;
+}
+.laptop-edge i {
+  display: block;
+  width: 15%;
+  height: 47%;
+  margin: auto;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(90deg,#606065,#babbbe 9%,#ccc 55%,#aaa 91%,#555);
+}
+.laptop-back, .laptop-deck {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,#62646a,#c6c7cb 47%,#85888d);
+  box-shadow: inset 0 0 4px #fff;
+  pointer-events: none;
+}
+.laptop-back { transform: rotateY(180deg) translateZ(5px); }
+.laptop-deck {
+  transform-origin: center top;
+  top: 100%;
+  height: 100%;
+  transform: rotateX(90deg) translateZ(-3px);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.laptop-keys {
+  margin: 3% auto 0;
+  width: 86%;
+  height: 53%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1%;
+}
+.laptop-keys i { background: #202124; border-radius: 10%; box-shadow: inset 0 0 3px #000; }
+.laptop-pad { width: 40%; height: 32%; margin: 2% auto; border: 1px solid #5558; border-radius: 8px; }
+.laptop-scene:not([data-phase="opening"]) :is(.laptop-deck,.laptop-back) { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .laptop-scene[data-phase="waiting"] .laptop-body { opacity: 0; }
+  [data-phase="opening"] .laptop-body { animation: laptop-slide var(--reveal) both; }
+  [data-phase="opening"] .laptop-lid { animation: laptop-open var(--reveal) both; }
+  [data-phase="opening"] .laptop-edge { animation: laptop-base var(--reveal) both; }
+  [data-phase="opening"] .laptop-deck { animation: keyboard-away var(--reveal) both; }
+  [data-phase="opening"] .edit-suite { animation: screen-wake var(--reveal) both; }
+}
+@keyframes laptop-slide {
+  0% { transform: translate3d(-125%,-50%,0) scale(.64) rotateX(-23deg); }
+
+  34% { transform: translate3d(0,-50%,0) scale(.64) rotateX(-23deg); }
+  55% { transform: translate3d(0,-21%,0) scale(.74) rotateX(-10deg); }
+  84%,100% { transform: none; }
+}
+@keyframes laptop-open {
+  0%,32% { transform: rotateX(-90deg); }
+  78% { transform: rotateX(3deg); }
+  88%,100% { transform: rotateX(0); }
+}
+@keyframes laptop-base {
+  0%,32% { transform: scaleX(.88); opacity: 0; }
+  69% { opacity: 0; }
+  85%,100% { transform: none; opacity: 1; }
+}
+@keyframes keyboard-away { 0%,74% { opacity: 1; } 84%,100% { opacity: 0; } }
+@keyframes screen-wake { 0%,58% { opacity: 0; } 100% { opacity: 1; } }
+@media (max-width: 960px) {
+  .laptop-scene { width: 94%; --reveal: 1.55s; }
+  .laptop-edge { width: 106%; left: -3%; }
+}
