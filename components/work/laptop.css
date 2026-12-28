@@ -1,5 +1,5 @@
 .laptop-scene {
-  width: min(86%, 1116px);
+  width: min(68.8%, 893px);
   margin: 0 auto clamp(56px, 7vw, 100px);
   perspective: 2400px;
   perspective-origin: center bottom;
@@ -121,6 +121,6 @@
 @keyframes keyboard-away { 0%,74% { opacity: 1; } 94%,100% { opacity: 0; } }
 @keyframes screen-wake { 0%,58% { opacity: 0; } 100% { opacity: 1; } }
 @media (max-width: 960px) {
-  .laptop-scene { width: 94%; --reveal: 1.85s; }
+  .laptop-scene { width: 75.2%; --reveal: 1.85s; }
   .laptop-edge { width: 106%; left: -3%; }
 }
