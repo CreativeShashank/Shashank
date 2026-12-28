@@ -514,7 +514,28 @@
   gap: 6px;
 }
 
-.social-chips > span {
+.reference-stage > .social-chips { display: none; }
+
+@media (max-width: 650px) {
+  .reference-stage > .social-chips {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .reference-stage > .social-chips a {
+    font-size: 12px;
+    min-height: 40px;
+  }
+}
+
+.social-chips > a:is(:hover, :focus-visible) {
+  color: white;
+  border-color: #aaa;
+}
+
+.social-chips > a {
+  pointer-events: auto;
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 4px;
