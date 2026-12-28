@@ -566,3 +566,29 @@
     animation: none;
   }
 }
+
+/* Keep the desktop video and floating panels together on shorter laptops. */
+@media (min-width: 1025px) and (min-height: 480px) and (max-height: 800px) {
+  .hero-pinned .reference-stage {
+    width: min(57vw, calc((100svh - 158px) * 1.7778));
+  }
+  .reference-stage .reference-info { top: 0; }
+}
+
+.reference-video .drive-player > video {
+  filter: brightness(.88);
+}
+.reference-video .drive-player:has(video) > a { display: none; }
+.reference-video .drive-start svg {
+  width: 28px;
+  height: 28px;
+  padding: clamp(12px, 1.1vw, 24px);
+  border: 1px dashed rgba(255, 255, 255, .6);
+  background: rgba(255, 255, 255, .22);
+  backdrop-filter: blur(8px);
+  transition: background .3s, transform .2s;
+}
+.reference-video .drive-start:is(:hover, :focus-visible) svg {
+  background: rgba(255, 255, 255, .38);
+  transform: scale(1.06);
+}

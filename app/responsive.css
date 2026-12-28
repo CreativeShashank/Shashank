@@ -14,6 +14,9 @@
 
 @media (max-width: 1024px), (max-height: 700px) {
   main > section[id] { scroll-margin-top: 90px; }
+}
+
+@media (max-width: 1024px), (max-height: 479px) {
   .hero-scroll-track { height: auto !important; }
   .hero-scroll-track .hero-pinned { position: relative; height: auto; padding: 124px 0 36px; }
   .hero-pinned .reference-hero-content,
@@ -32,6 +35,9 @@
   .hero-pinned .social-chips a { min-height: 44px; font-size: 12px; }
   .reference-stage .reference-creators { overflow-x: auto; mask-image: none; }
   .reference-creators .creator { flex: none; font-size: 12px; }
+}
+
+@media (max-width: 1024px), (max-height: 700px) {
   .photos .photos-grid { transform: none !important; }
   .booking .booking-card { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
   .booking .booking-head { max-width: 680px; flex-wrap: wrap; }
