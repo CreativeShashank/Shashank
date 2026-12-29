@@ -29,7 +29,7 @@ export default function Home() {
       <ScrollProgress />
       <SiteNav />
       <main id="main">
-        <ReferenceHero cta={<a className="button light" href="#booking">Book a call<span className="button-dot" /></a>} />
+        <ReferenceHero cta={<div className="hero-ctas"><a className="button light" href="#booking">Book a call<span className="button-dot" /></a><a className="button light cv-button" href="/shashank-keshari-cv.pdf" download>Download CV<span className="button-dot" /></a></div>} />
         <VideoWall />
         <PhotoShotsSection />
         <JourneySection />

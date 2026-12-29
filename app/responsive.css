@@ -90,3 +90,4 @@ body .dialog-content.wall-dialog { z-index: 301; max-height: 92dvh; }
   .booking-card .booking-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
   .booking-card .booking-day { min-width: 0; padding: 0; }
 }
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cv-button{background:#d5c08a!important;color:#111!important}.cv-button:hover{background:#f0dfad!important}
