@@ -99,7 +99,7 @@
   .edit-bar { padding: 11px 18px; }
   .edit-desk { grid-template-columns: 224px minmax(0, 1fr); }
   .edit-library :is(button, a) { min-height: 33px; }
-  .edit-monitor .drive-player :is(video, iframe) { height: clamp(390px, 32vw, 486px); }
+  .edit-monitor .drive-player :is(video, iframe) { height: clamp(320px, 26vw, 390px); }
   .edit-strip button { width: 140px; }
   .edit-strip img { height: 70px; }
   .edit-strip svg, .edit-strip time { top: 40px; }
