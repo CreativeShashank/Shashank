@@ -46,4 +46,9 @@ export const photoShots: PhotoShot[] = [
   { id: 'Saree Portrait', title: 'Saree Portrait', tag: 'Editorial' },
   { id: 'Couple Portrait 01', title: 'Couple Portrait 01', tag: 'Wedding' },
   { id: 'Couple Portrait 02', title: 'Couple Portrait 02', tag: 'Wedding' },
+  { id: 'Sherwani Portrait 01', title: 'Sherwani Portrait 01', tag: 'Menswear' },
+  { id: 'Sherwani Portrait 02', title: 'Sherwani Portrait 02', tag: 'Menswear' },
+  { id: 'Sherwani Portrait 03', title: 'Sherwani Portrait 03', tag: 'Editorial' },
+  { id: 'Sherwani Portrait 04', title: 'Sherwani Portrait 04', tag: 'Menswear' },
+  { id: 'Sherwani Portrait 05', title: 'Sherwani Portrait 05', tag: 'Editorial' },
 ];
