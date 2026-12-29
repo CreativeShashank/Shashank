@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import './responsive.css';
+import '../components/about/about.css';
 import { MotionConfig } from 'framer-motion';
 import { ReferenceHero } from '@/components';
 import { VideoWall } from '@/components';
@@ -11,6 +12,7 @@ import { BookingSection } from '@/components';
 import { SiteFooter } from '@/components';
 import { SiteNav } from '@/components';
 import { ScrollProgress } from '@/components';
+import { AboutSection } from '@/components';
 
 export default function Home() {
   useEffect(() => {
@@ -31,6 +33,7 @@ export default function Home() {
         <VideoWall />
         <PhotoShotsSection />
         <JourneySection />
+        <AboutSection />
         <BookingSection />
       </main>
       <SiteFooter />

@@ -1,6 +1,7 @@
 export { default as Reveal } from './ui/Reveal';
 export { default as ContactDialog } from './ui/ContactDialog';
 export { default as ScrollProgress } from './ui/ScrollProgress';
+export { default as AboutSection } from './about/AboutSection';
 export { default as ReferenceHero } from './hero/ReferenceHero';
 export { default as VideoWall } from './work/VideoWall';
 export { default as PhotoShotsSection } from './photos/PhotoShotsSection';
