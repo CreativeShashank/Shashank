@@ -10,10 +10,10 @@ import { reel } from '@/data/site';
 import DrivePlayer from '../DrivePlayer';
 
 const comments = [
-  ['03:12', 'Love this transition!'],
-  ['06:54', 'Can we punch up the subtitles here?'],
-  ['02:06', 'The first part is perfect — approved!'],
-  ['06:17', 'Great call putting these two shots side by side!']
+  ['Zivame', '03:12', 'Love this transition!'],
+  ['KFC', '06:54', 'Can we punch up the subtitles here?'],
+  ['Chahat Pandey', '02:06', 'The first part is perfect — approved!'],
+  ['Zivame', '06:17', 'Great call putting these two shots side by side!']
 ];
 
 export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
@@ -178,11 +178,11 @@ export default function ReferenceHero({ cta }: { cta: React.ReactNode }) {
                   }
             }
           >
-            {comments.map(([time, body]) => (
-              <div className="reference-comment" key={time}>
+            {comments.map(([client, time, body]) => (
+              <div className="reference-comment" key={`${client}-${time}`}>
                 <div className="comment-author">
                   <span><Globe size={20} /></span>
-                  Client
+                  {client}
                 </div>
                 <p>
                   <time>{time}</time>
