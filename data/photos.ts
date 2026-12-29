@@ -39,4 +39,11 @@ export const photoShots: PhotoShot[] = [
   { id: '1pG6zWZBBfCEoVsD3QuJc_da4t3DSOJmq', title: 'Fitlook sample 2', tag: 'Fashion' },
   { id: '1yDGxeNRS4_XgXU97cKLEH-li9pi2UiCG', title: 'Fitlook sample 1', tag: 'Fashion' },
   { id: '1i0per7uolwLjJl8jdl8NZ3oF88iy0l-r', title: 'Neha — portrait', tag: 'Portrait' },
+  { id: 'Birthday Portrait 01', title: 'Birthday Portrait 01', tag: 'Birthday' },
+  { id: 'Birthday Portrait 02', title: 'Birthday Portrait 02', tag: 'Birthday' },
+  { id: 'Birthday Portrait 03', title: 'Birthday Portrait 03', tag: 'Birthday' },
+  { id: 'Birthday Portrait 04', title: 'Birthday Portrait 04', tag: 'Family' },
+  { id: 'Saree Portrait', title: 'Saree Portrait', tag: 'Editorial' },
+  { id: 'Couple Portrait 01', title: 'Couple Portrait 01', tag: 'Wedding' },
+  { id: 'Couple Portrait 02', title: 'Couple Portrait 02', tag: 'Wedding' },
 ];
