@@ -55,3 +55,4 @@
   }
   .site-footer > div > span { width: 100%; }
 }
+.footer-cv{display:inline-flex;align-items:center;gap:8px;color:#d5c08a;margin:12px 0;text-decoration:none}.footer-cv span{font-size:18px;transition:transform .25s}.footer-cv:hover span{transform:translate(3px,-3px)}

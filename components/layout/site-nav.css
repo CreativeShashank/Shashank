@@ -4,6 +4,7 @@
 .site-nav-side{display:flex;align-items:center;white-space:nowrap}
 .site-nav-side.left{gap:20px;font-size:13px;font-weight:450;color:#a0a0a0}
 .site-nav-side.left a:hover{color:#fff}
+.site-nav-cv{color:#d5c08a!important;display:inline-flex;align-items:center;gap:4px}.site-nav-cv span{font-size:16px;transition:transform .25s}.site-nav-cv:hover span{transform:translate(2px,-2px)}
 .site-nav-side.right{flex-shrink:0}
 .site-nav-logo{display:block;flex-shrink:0}
 .site-nav-logo img{display:block;width:154px;height:auto}

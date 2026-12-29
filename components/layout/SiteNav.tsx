@@ -42,6 +42,7 @@ export default function SiteNav() {
           <a href="#photos">Photos</a>
           <a href="#process">Process</a>
           <a href="#about">About</a>
+          <a className="site-nav-cv" href="/shashank-keshari-cv.pdf" download>CV <span aria-hidden="true">↗</span></a>
         </nav>
 
         <a href="#" className="site-nav-logo">

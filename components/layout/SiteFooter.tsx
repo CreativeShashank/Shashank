@@ -12,6 +12,7 @@ export default function SiteFooter() {
       </a>
       <span>Freelance video editor &amp; videographer.</span>
       <SocialLinks />
+      <a className="footer-cv" href="/shashank-keshari-cv.pdf" download>Download Shashank CV <span aria-hidden="true">↗</span></a>
       <div>
         <a href="#work">Work</a>
         <a href="#process">Process</a>
