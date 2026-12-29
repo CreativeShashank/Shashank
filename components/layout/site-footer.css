@@ -55,4 +55,4 @@
   }
   .site-footer > div > span { width: 100%; }
 }
-.footer-cv{display:inline-flex;align-items:center;gap:8px;color:#d5c08a;margin:12px 0;text-decoration:none}.footer-cv span{font-size:18px;transition:transform .25s}.footer-cv:hover span{transform:translate(3px,-3px)}
+.footer-cv{display:inline-flex;align-items:center;gap:8px;color:#111;background:#d5c08a;border:1px solid #f0dfad;border-radius:999px;padding:11px 16px;margin:12px 0;text-decoration:none;font-size:13px;white-space:nowrap}.footer-cv span{font-size:18px;transition:transform .25s}.footer-cv:hover{background:#f0dfad}.footer-cv:hover span{transform:translate(3px,-3px)}
