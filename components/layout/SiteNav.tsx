@@ -41,6 +41,7 @@ export default function SiteNav() {
           <a href="#work">Work</a>
           <a href="#photos">Photos</a>
           <a href="#process">Process</a>
+          <a href="#about">About</a>
         </nav>
 
         <a href="#" className="site-nav-logo">
