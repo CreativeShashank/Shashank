@@ -1,0 +1,14 @@
+{
+  "name": "Shashank — Video Editor & Videographer",
+  "short_name": "Shashank",
+  "description": "Video editing, videography, motion graphics and photography portfolio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

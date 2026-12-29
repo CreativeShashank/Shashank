@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import './responsive.css';
 import { MotionConfig } from 'framer-motion';
 import { ReferenceHero } from '@/components';
@@ -12,6 +13,12 @@ import { SiteNav } from '@/components';
 import { ScrollProgress } from '@/components';
 
 export default function Home() {
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    }
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">
