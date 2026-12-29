@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Clapperboard, ExternalLink, Folder, Images, Layers, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clapperboard, Folder, Images, Layers, Play } from 'lucide-react';
 import DrivePlayer from '../DrivePlayer';
 import Laptop from './Laptop';
 import BenefitsOverlay from './BenefitsOverlay';
@@ -27,7 +27,7 @@ export default function VideoWall() {
   const [revision, setRevision] = useState(0);
   const strip = useRef<HTMLDivElement>(null);
   const clips = library.filter(f => (category === -1 || f.category === category) && (!brand || f.brand === brand));
-  const current = clips.find(f => f.id === selected) || clips[0];
+  const current = clips.find(f => f.id === selected) || clips[0] || library[0];
 
   function choose(group: number, company = '') {
     setCategory(group);
@@ -55,11 +55,15 @@ export default function VideoWall() {
             <nav className="edit-library" aria-label="Portfolio categories">
               {order.map(n => {
                 const name = categories[n] || 'All videos';
-                if (n === 3 || n === 6) return (
-                  <a key={n} href={n === 3 ? '#photos' : 'https://drive.google.com/drive/folders/1GR3nuC2lQBfYMq2G4alG8RVxLniCf5PE'}
-                    target={n === 6 ? '_blank' : undefined} rel="noopener noreferrer">
-                    {n === 3 ? <Images /> : <Layers />}{name}{n === 6 && <ExternalLink />}
+                if (n === 3) return (
+                  <a key={n} href="#photos">
+                    <Images />{name}
                   </a>
+                );
+                if (n === 6) return (
+                  <button key={n} aria-pressed={category === n} onClick={() => choose(n)}>
+                    <Layers />{name}<small>Open</small>
+                  </button>
                 );
                 return (
                   <button key={n} aria-pressed={category === n} onClick={() => choose(n)}>
@@ -70,11 +74,21 @@ export default function VideoWall() {
               })}
             </nav>
             <div className="edit-monitor">
+              {category === 6 ? (
+                <iframe
+                  className="graphic-design-drive"
+                  title="Graphic Design portfolio"
+                  src="https://drive.google.com/embeddedfolderview?id=1GR3nuC2lQBfYMq2G4alG8RVxLniCf5PE#grid"
+                />
+              ) : (
+                <>
               <div className="edit-caption" aria-live="polite">
                 <span>{current.brand || categories[current.category]}</span>
                 <strong>{current.title}</strong>
               </div>
               <DrivePlayer key={current.id + revision} id={current.id} title={current.title} startOnOpen={!!selected} />
+                </>
+              )}
             </div>
           </div>
           <div className="edit-tools">

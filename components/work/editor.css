@@ -47,6 +47,7 @@
 .edit-library button[aria-pressed=true] { background: #473a70; color: white; }
 .edit-library button[aria-pressed=true] small { color: white; }
 .edit-monitor { min-width: 0; background: #09090b; display: flex; flex-direction: column; }
+.graphic-design-drive { width: 100%; min-height: 540px; border: 0; background: #fff; }
 .edit-caption { padding: 12px 18px; background: #151518; font-size: 13px; }
 .edit-caption span { color: var(--accent); flex: none; }
 .edit-caption strong { border-left: 1px solid #555; padding-left: 12px; font-weight: 500; }
@@ -92,6 +93,7 @@
   .edit-tools button { width: 34px; flex: none; }
   .edit-strip button { width: 125px; }
   .edit-monitor .drive-player > a { font-size: 11px; min-height: 30px; top: 4px; right: 4px; }
+  .graphic-design-drive { min-height: 420px; }
 }
 
 @media (min-width: 961px) {
